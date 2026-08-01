@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather app</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Weather App</h2>
+        <input type="text" name="city" id="city" placeholder=" 🔍︎ Search City">
+        <button onclick="weather()">Search</button>
+
+        <div id="result"></div>
+    </div>
+    
+
+
+    <script>
+            async function weather(){
+            const city = document.getElementById("city").value;
+            const apikey  ="53991e3097d2031e6bd5bef16359affd";
+            const url =`https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apikey}&units=metric `;
+            const response = await fetch(url);
+            const data = await response.json();
+
+            if(data.cod== 200){
+                document.getElementById("result").innerHTML = `
+                <h2>${data.name}</h2>
+                <p> 🌡️Temperature: ${data.main.temp} °C</p>
+                <p> 💧Humidity:${data.main.humidity}%</p>
+                <p> 🌦️Weather ${data.weather[0].description}</p>
+                <p>  💨wind:${data.wind.speed} m/s</p>
+                `;
+                
+            }
+        }
+
+    </script>
+</body>
+</html>
